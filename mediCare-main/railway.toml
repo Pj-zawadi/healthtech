@@ -1,0 +1,21 @@
+# Railway configuration for MediCare MERN application
+# This config optimizes build and deployment for a full-stack app with separate frontend and backend
+
+[build]
+# Use Nixpacks for efficient Node.js builds
+builder = "NIXPACKS"
+# Build from backend directory as the primary source
+src = "backend/server"
+# Build command: Navigate to frontend, build it, then install backend dependencies (omitting dev deps for production)
+buildCommand = "cd ../../frontend/mediCare-Client && npm ci && npm run build && cd ../../backend/server && npm ci --omit=dev"
+# Start command: Run the backend server from its directory
+startCommand = "npm start"
+
+[deploy]
+# Health check endpoint (would require adding /api/health route to backend for full monitoring)
+# healthcheckPath = "/api/health"
+# Restart policy for resilience
+restartPolicy = "ON_FAILURE"
+# Environment variables can be set in Railway dashboard or here if needed
+# [variables]
+# NODE_ENV = "production"
